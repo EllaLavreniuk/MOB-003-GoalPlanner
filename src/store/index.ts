@@ -1,6 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
-import { createJSONStorage, persist } from "zustand/middleware";
+import { createJSONStorage, persist, StateStorage } from "zustand/middleware";
 import { Cel, KamienMilowy } from "../types";
 
 export interface ActionResult {
@@ -11,6 +11,10 @@ export interface ActionResult {
 interface GoalState {
   cele: Cel[];
   kamienie: KamienMilowy[];
+  hasHydrated: boolean;
+  storageError: string | null;
+  setHasHydrated: (value: boolean) => void;
+  setStorageError: (error: string | null) => void;
   addCel: (cel: Cel) => void;
   updateCel: (updatedCel: Cel) => ActionResult;
   deleteCel: (id: string) => ActionResult;
@@ -19,11 +23,50 @@ interface GoalState {
   deleteKamien: (id: string) => void;
 }
 
+// Bezpieczny wrapper na AsyncStorage z obsługą błędów odczytu i zapisu
+const safeAsyncStorage: StateStorage = {
+  getItem: async (name: string): Promise<string | null> => {
+    try {
+      return await AsyncStorage.getItem(name);
+    } catch {
+      throw new Error("Nie udało się odczytać danych z pamięci urządzenia.");
+    }
+  },
+  setItem: async (name: string, value: string): Promise<void> => {
+    try {
+      await AsyncStorage.setItem(name, value);
+      if (useGoalStore.getState().storageError) {
+        useGoalStore.getState().setStorageError(null);
+      }
+    } catch {
+      useGoalStore
+        .getState()
+        .setStorageError(
+          "Błąd zapisu do pamięci urządzenia. Ostatnie zmiany mogą nie zostać zachowane po zamknięciu aplikacji.",
+        );
+    }
+  },
+  removeItem: async (name: string): Promise<void> => {
+    try {
+      await AsyncStorage.removeItem(name);
+    } catch {
+      useGoalStore
+        .getState()
+        .setStorageError("Błąd podczas usuwania danych z pamięci urządzenia.");
+    }
+  },
+};
+
 export const useGoalStore = create<GoalState>()(
   persist(
     (set, get) => ({
       cele: [],
       kamienie: [],
+      hasHydrated: false,
+      storageError: null,
+
+      setHasHydrated: (value) => set({ hasHydrated: value }),
+      setStorageError: (error) => set({ storageError: error }),
 
       addCel: (cel) =>
         set((state) => ({
@@ -37,14 +80,13 @@ export const useGoalStore = create<GoalState>()(
           return { ok: false, error: "Nie znaleziono celu do aktualizacji." };
         }
 
-        // sprawdzenie, czy termin celu nie jest wcześniejszy niż termin jego kamieni milowych
         const conflictingMilestone = kamienie.find(
           (k) => k.parentId === updatedCel.id && k.termin > updatedCel.termin,
         );
         if (conflictingMilestone) {
           return {
             ok: false,
-            error: `Termin kamienia milowego (${conflictingMilestone.termin}) nie może być późniejszy niż termin celu (${updatedCel.termin}).`,
+            error: `Błąd reguły biznesowej: Kamień milowy „${conflictingMilestone.nazwa}” ma późniejszy termin (${conflictingMilestone.termin}).`,
           };
         }
 
@@ -58,7 +100,6 @@ export const useGoalStore = create<GoalState>()(
 
       deleteCel: (id) => {
         const { kamienie } = get();
-        // blokada usunięcia celu z powiązanymi kamieniami milowymi
         const hasMilestones = kamienie.some((k) => k.parentId === id);
         if (hasMilestones) {
           return {
@@ -81,7 +122,6 @@ export const useGoalStore = create<GoalState>()(
           return { ok: false, error: "Nie znaleziono nadrzędnego celu." };
         }
 
-        // termin kamienia milowego <= termin celu
         if (kamien.termin > parentGoal.termin) {
           return {
             ok: false,
@@ -109,7 +149,20 @@ export const useGoalStore = create<GoalState>()(
     }),
     {
       name: "goal-planner-storage",
-      storage: createJSONStorage(() => AsyncStorage),
+      storage: createJSONStorage(() => safeAsyncStorage),
+      // Zapisujemy wyłącznie dane domenowe, bez tymczasowych flag UI
+      partialize: (state) => ({
+        cele: state.cele,
+        kamienie: state.kamienie,
+      }),
+      onRehydrateStorage: () => (state, error) => {
+        if (error) {
+          state?.setStorageError(
+            "Nie udało się wczytać zapisanych danych z pamięci urządzenia.",
+          );
+        }
+        state?.setHasHydrated(true);
+      },
     },
   ),
 );

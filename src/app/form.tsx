@@ -2,14 +2,14 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
 import {
   Button,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
-  View,
+  View
 } from "react-native";
 import uuid from "react-native-uuid";
 import { useGoalStore } from "../store";
+import { formStyles as styles } from "../styles";
 import { Cel, StatusCelu } from "../types";
 
 const STATUSY: StatusCelu[] = ["Aktywny", "Zakończony", "Anulowany"];
@@ -169,38 +169,3 @@ export default function GoalFormScreen() {
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, padding: 20, backgroundColor: "#fff" },
-  title: { fontSize: 24, fontWeight: "bold", marginBottom: 10 },
-  errorText: {
-    color: "red",
-    marginBottom: 15,
-    fontSize: 15,
-    fontWeight: "bold",
-  },
-  label: { fontSize: 16, marginBottom: 5, fontWeight: "600" },
-  input: {
-    borderWidth: 1,
-    borderColor: "#ccc",
-    padding: 10,
-    borderRadius: 5,
-    marginBottom: 15,
-  },
-  statusSection: { marginBottom: 20 },
-  statusRow: { flexDirection: "row", gap: 8, marginTop: 4 },
-  statusChip: {
-    borderWidth: 1,
-    borderColor: "#ccc",
-    borderRadius: 6,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    backgroundColor: "#f9f9f9",
-  },
-  statusChipActive: {
-    borderColor: "#2e7d32",
-    backgroundColor: "#2e7d32",
-  },
-  statusChipText: { color: "#333", fontWeight: "500" },
-  statusChipTextActive: { color: "#fff", fontWeight: "bold" },
-});

@@ -3,14 +3,14 @@ import { useState } from "react";
 import {
   Button,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
-  View,
+  View
 } from "react-native";
 import uuid from "react-native-uuid";
 import { useGoalStore } from "../../store";
+import { detailsStyles as styles } from "../../styles";
 
 const isValidCalendarDate = (dateStr: string): boolean => {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false;
@@ -219,55 +219,3 @@ export default function GoalDetailsScreen() {
     </ScrollView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, padding: 20, backgroundColor: "#fff" },
-  title: { fontSize: 24, fontWeight: "bold", marginBottom: 15 },
-  info: { fontSize: 16, marginBottom: 8 },
-  errorText: {
-    color: "red",
-    fontWeight: "bold",
-    marginVertical: 10,
-    fontSize: 15,
-  },
-  actionsRow: { flexDirection: "row", gap: 10, marginVertical: 10 },
-  actionBtn: { flex: 1 },
-  confirmBox: {
-    padding: 12,
-    borderWidth: 1,
-    borderColor: "red",
-    borderRadius: 6,
-    backgroundColor: "#fff5f5",
-    marginBottom: 15,
-  },
-  confirmText: { fontSize: 15, fontWeight: "600", marginBottom: 8 },
-  section: {
-    marginTop: 20,
-    paddingTop: 15,
-    borderTopWidth: 1,
-    borderTopColor: "#ddd",
-  },
-  sectionTitle: { fontSize: 20, fontWeight: "bold", marginBottom: 10 },
-  input: {
-    borderWidth: 1,
-    borderColor: "#ccc",
-    padding: 10,
-    borderRadius: 5,
-    marginBottom: 10,
-  },
-  emptyText: { color: "#666", marginTop: 15, fontStyle: "italic" },
-  milestoneCard: {
-    flexDirection: "row",
-    alignItems: "center",
-    justifyContent: "space-between",
-    padding: 12,
-    borderWidth: 1,
-    borderColor: "#ddd",
-    borderRadius: 6,
-    marginTop: 10,
-  },
-  milestoneInfo: { flex: 1, marginRight: 10 },
-  milestoneName: { fontSize: 16, fontWeight: "600" },
-  milestoneDone: { textDecorationLine: "line-through", color: "#777" },
-  milestoneDate: { fontSize: 13, color: "#555", marginTop: 3 },
-});

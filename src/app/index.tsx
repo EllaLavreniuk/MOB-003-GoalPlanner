@@ -1,14 +1,43 @@
 import { useRouter } from "expo-router";
-import { Button, FlatList, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Button, FlatList, Text, View } from "react-native";
 import { useGoalStore } from "../store";
+import { listStyles as styles } from "../styles";
 
 export default function GoalListScreen() {
   const router = useRouter();
   const cele = useGoalStore((state) => state.cele);
+  const hasHydrated = useGoalStore((state) => state.hasHydrated);
+  const storageError = useGoalStore((state) => state.storageError);
+  const setStorageError = useGoalStore((state) => state.setStorageError);
+
+  if (!hasHydrated) {
+    return (
+      <View style={styles.centerContainer}>
+        <ActivityIndicator size="large" color="#2e7d32" />
+        <Text style={styles.loadingText}>Ładowanie zapisanych celów...</Text>
+      </View>
+    );
+  }
 
   return (
     <View style={styles.container}>
       <Button title="Dodaj nowy cel" onPress={() => router.push("/form")} />
+
+      {storageError ? (
+        <View style={styles.errorBox}>
+          <Text style={styles.errorText}>{storageError}</Text>
+          <View style={styles.errorButton}>
+            <Button
+              title="Ponów odczyt"
+              color="#b71c1c"
+              onPress={() => {
+                setStorageError(null);
+                useGoalStore.persist.rehydrate();
+              }}
+            />
+          </View>
+        </View>
+      ) : null}
 
       <FlatList
         style={styles.list}
@@ -27,36 +56,11 @@ export default function GoalListScreen() {
           </View>
         )}
         ListEmptyComponent={
-          <Text style={styles.emptyText}>Brak celów. Dodaj pierwszy!</Text>
+          storageError ? undefined : (
+            <Text style={styles.emptyText}>Brak celów. Dodaj pierwszy!</Text>
+          )
         }
       />
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1, padding: 20, backgroundColor: "#fff" },
-  list: { marginTop: 15 },
-  card: {
-    padding: 15,
-    marginVertical: 8,
-    borderWidth: 1,
-    borderColor: "#e0e0e0",
-    borderRadius: 8,
-    backgroundColor: "#f9f9f9",
-  },
-  goalName: {
-    fontSize: 18,
-    fontWeight: "bold",
-    marginBottom: 5,
-    color: "#333",
-  },
-  goalInfo: { fontSize: 14, color: "#666", marginBottom: 10 },
-  buttonContainer: { alignItems: "flex-start" },
-  emptyText: {
-    marginTop: 20,
-    textAlign: "center",
-    color: "#888",
-    fontSize: 16,
-  },
-});
