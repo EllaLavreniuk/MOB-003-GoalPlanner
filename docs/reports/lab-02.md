@@ -3,7 +3,7 @@
 **Przedmiot:** Budowa aplikacji mobilnych z użyciem technologii frontendowych  
 **Student / identyfikator:** Lavreniuk Ella  
 **Projekt biznesowy:** MOB-MOB-003 – GoalPlanner  
-**Framework:** [React Native / Flutter / NativeScript]  
+**Framework:** React Native  
 **Data zajęć:** [2026-11-05]  
 **Repozytorium:** (https://github.com/EllaLavreniuk/MOB-003-GoalPlanner.git)  
 **Commit / tag odpowiadający oddaniu:** [hash / tag]
