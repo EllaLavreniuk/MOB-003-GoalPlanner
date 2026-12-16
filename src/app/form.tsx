@@ -89,11 +89,20 @@ export default function GoalFormScreen() {
         {isEditMode ? "Edycja Celu" : "Nowy Cel"}
       </Text>
 
-      {errorMsg ? <Text style={styles.errorText}>{errorMsg}</Text> : null}
+      {errorMsg ? (
+        <Text
+          style={styles.errorText}
+          accessibilityRole="alert"
+          accessibilityLiveRegion="polite"
+        >
+          {errorMsg}
+        </Text>
+      ) : null}
 
       <Text style={styles.label}>Nazwa celu:</Text>
       <TextInput
         placeholder="Wpisz nazwę celu..."
+        accessibilityLabel="Nazwa celu"
         value={nazwa}
         onChangeText={setNazwa}
         style={styles.input}
@@ -102,6 +111,7 @@ export default function GoalFormScreen() {
       <Text style={styles.label}>Termin (YYYY-MM-DD):</Text>
       <TextInput
         placeholder="np. 2026-12-31"
+        accessibilityLabel="Termin celu w formacie RRRR-MM-DD"
         value={termin}
         onChangeText={setTermin}
         style={styles.input}
@@ -115,6 +125,9 @@ export default function GoalFormScreen() {
               <TouchableOpacity
                 key={item}
                 onPress={() => setStatus(item)}
+                accessibilityRole="button"
+                accessibilityState={{ selected: status === item }}
+                accessibilityLabel={`Status celu: ${item}`}
                 style={[
                   styles.statusChip,
                   status === item && styles.statusChipActive,

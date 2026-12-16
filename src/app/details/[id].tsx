@@ -95,7 +95,15 @@ export default function GoalDetailsScreen() {
         Postęp: {postep}% ({ukonczoneCount}/{powiazaneKamienie.length})
       </Text>
 
-      {deleteError ? <Text style={styles.errorText}>{deleteError}</Text> : null}
+      {deleteError ? (
+        <Text
+          style={styles.errorText}
+          accessibilityRole="alert"
+          accessibilityLiveRegion="polite"
+        >
+          {deleteError}
+        </Text>
+      ) : null}
 
       <View style={styles.actionsRow}>
         <View style={styles.actionBtn}>
@@ -144,21 +152,37 @@ export default function GoalDetailsScreen() {
         <Text style={styles.sectionTitle}>Kamienie milowe</Text>
 
         {milestoneError ? (
-          <Text style={styles.errorText}>{milestoneError}</Text>
+          <Text
+            style={styles.errorText}
+            accessibilityRole="alert"
+            accessibilityLiveRegion="polite"
+          >
+            {milestoneError}
+          </Text>
         ) : null}
 
+        <Text style={{ fontWeight: "600", marginBottom: 4 }}>
+          Nazwa kamienia milowego:
+        </Text>
         <TextInput
           placeholder="Nazwa kamienia milowego..."
+          accessibilityLabel="Nazwa kamienia milowego"
           value={milestoneName}
           onChangeText={setMilestoneName}
           style={styles.input}
         />
+
+        <Text style={{ fontWeight: "600", marginBottom: 4 }}>
+          Termin kamienia (YYYY-MM-DD):
+        </Text>
         <TextInput
           placeholder="Termin (YYYY-MM-DD)"
+          accessibilityLabel="Termin kamienia milowego w formacie RRRR-MM-DD"
           value={milestoneDate}
           onChangeText={setMilestoneDate}
           style={styles.input}
         />
+
         <Button
           title="Dodaj kamień milowy"
           color="green"
@@ -175,6 +199,9 @@ export default function GoalDetailsScreen() {
               <TouchableOpacity
                 style={styles.milestoneInfo}
                 onPress={() => toggleKamien(item.id)}
+                accessibilityRole="checkbox"
+                accessibilityState={{ checked: item.ukonczony }}
+                accessibilityLabel={`${item.nazwa}, termin ${item.termin}`}
               >
                 <Text
                   style={[
