@@ -120,7 +120,7 @@ Aplikacja nie zbiera ani nie przetwarza danych osobowych identyfikujących użyt
 
 ## T5. Podsumowanie i demonstracja
 
-**Commit / PR:** Gałąź `feature/lab-04-tests-and-ci` — Pull Request: [WKLEJ LINK DO PR, np. `https://github.com/EllaLavreniuk/MOB-003-GoalPlanner/pull/X`] (kluczowe zmiany m.in. w commicie poprawki audytowej [`040f3cd`](https://github.com/EllaLavreniuk/MOB-003-GoalPlanner/commit/040f3cd))
+**Commit / PR:** Gałąź `feature/lab-04-tests-and-ci` — Pull Request: [`https://github.com/EllaLavreniuk/MOB-003-GoalPlanner/pull/4`] (kluczowe zmiany m.in. w commicie poprawki audytowej [`040f3cd`](https://github.com/EllaLavreniuk/MOB-003-GoalPlanner/commit/040f3cd))
 
 **Wnioski:**
 
