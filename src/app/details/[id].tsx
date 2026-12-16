@@ -6,22 +6,12 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
-  View
+  View,
 } from "react-native";
 import uuid from "react-native-uuid";
 import { useGoalStore } from "../../store";
 import { detailsStyles as styles } from "../../styles";
-
-const isValidCalendarDate = (dateStr: string): boolean => {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false;
-  const [year, month, day] = dateStr.split("-").map(Number);
-  const date = new Date(year, month - 1, day);
-  return (
-    date.getFullYear() === year &&
-    date.getMonth() === month - 1 &&
-    date.getDate() === day
-  );
-};
+import { calculateProgress, isValidCalendarDate } from "../../utils/validation";
 
 export default function GoalDetailsScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -55,10 +45,7 @@ export default function GoalDetailsScreen() {
 
   const powiazaneKamienie = allKamienie.filter((k) => k.parentId === cel.id);
   const ukonczoneCount = powiazaneKamienie.filter((k) => k.ukonczony).length;
-  const postep =
-    powiazaneKamienie.length === 0
-      ? 0
-      : Math.round((ukonczoneCount / powiazaneKamienie.length) * 100);
+  const postep = calculateProgress(powiazaneKamienie);
 
   const handleConfirmDelete = () => {
     setDeleteError("");
