@@ -1,29 +1,13 @@
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useState } from "react";
-import {
-  Button,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View
-} from "react-native";
+import { Button, Text, TextInput, TouchableOpacity, View } from "react-native";
 import uuid from "react-native-uuid";
 import { useGoalStore } from "../store";
 import { formStyles as styles } from "../styles";
 import { Cel, StatusCelu } from "../types";
+import { isValidCalendarDate, validateGoalName } from "../utils/validation";
 
 const STATUSY: StatusCelu[] = ["Aktywny", "Zakończony", "Anulowany"];
-
-const isValidCalendarDate = (dateStr: string): boolean => {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false;
-  const [year, month, day] = dateStr.split("-").map(Number);
-  const date = new Date(year, month - 1, day);
-  return (
-    date.getFullYear() === year &&
-    date.getMonth() === month - 1 &&
-    date.getDate() === day
-  );
-};
 
 export default function GoalFormScreen() {
   const router = useRouter();
@@ -58,7 +42,7 @@ export default function GoalFormScreen() {
     setErrorMsg("");
 
     const trimmedName = nazwa.trim();
-    if (trimmedName.length < 3 || trimmedName.length > 100) {
+    if (!validateGoalName(nazwa)) {
       setErrorMsg("Błąd: Nazwa celu musi mieć od 3 do 100 znaków.");
       return;
     }
@@ -105,11 +89,20 @@ export default function GoalFormScreen() {
         {isEditMode ? "Edycja Celu" : "Nowy Cel"}
       </Text>
 
-      {errorMsg ? <Text style={styles.errorText}>{errorMsg}</Text> : null}
+      {errorMsg ? (
+        <Text
+          style={styles.errorText}
+          accessibilityRole="alert"
+          accessibilityLiveRegion="polite"
+        >
+          {errorMsg}
+        </Text>
+      ) : null}
 
       <Text style={styles.label}>Nazwa celu:</Text>
       <TextInput
         placeholder="Wpisz nazwę celu..."
+        accessibilityLabel="Nazwa celu"
         value={nazwa}
         onChangeText={setNazwa}
         style={styles.input}
@@ -118,6 +111,7 @@ export default function GoalFormScreen() {
       <Text style={styles.label}>Termin (YYYY-MM-DD):</Text>
       <TextInput
         placeholder="np. 2026-12-31"
+        accessibilityLabel="Termin celu w formacie RRRR-MM-DD"
         value={termin}
         onChangeText={setTermin}
         style={styles.input}
@@ -131,6 +125,9 @@ export default function GoalFormScreen() {
               <TouchableOpacity
                 key={item}
                 onPress={() => setStatus(item)}
+                accessibilityRole="button"
+                accessibilityState={{ selected: status === item }}
+                accessibilityLabel={`Status celu: ${item}`}
                 style={[
                   styles.statusChip,
                   status === item && styles.statusChipActive,

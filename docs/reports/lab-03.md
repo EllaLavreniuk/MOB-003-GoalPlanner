@@ -4,7 +4,7 @@
 **Student / identyfikator:** Lavreniuk Ella  
 **Projekt biznesowy:** MOB-MOB-MOB-003 – GoalPlanner  
 **Framework:** React Native
-**Data zajęć:** [2026-11-19]  
+**Data zajęć:** 2026-11-19
 **Repozytorium:** (https://github.com/EllaLavreniuk/MOB-003-GoalPlanner.git)  
 **Commit / tag odpowiadający oddaniu:** [hash / tag]
 
@@ -172,8 +172,8 @@ Najtrudniejszym problemem było poprawne skonfigurowanie centralnego store'a (`s
 
 ## Użycie narzędzi AI (jeżeli dotyczy)
 
-**Narzędzie i zakres wsparcia:** [np. wyjaśnienie błędu konfiguracji / propozycja porównania]  
-**Jak zweryfikowano wynik:** [dokumentacja, uruchomienie, test]  
-**Elementy wykonane samodzielnie:** [opis]
+- **Narzędzie i zakres wsparcia:** Gemini – pomoc przy konfiguracji obsługi błędów `AsyncStorage` w Zustand, wyjaśnienie błędu typów TypeScript (`ListEmptyComponent`) oraz korekta sformułowań w sprawozdaniu.
+- **Jak zweryfikowano wynik:** Uruchomienie aplikacji w Expo, sprawdzenie braku błędów w VS Code oraz ręczne wykonanie wszystkich testów manualnych wraz z testem zapisu po restarcie.
+- **Elementy wykonane samodzielnie:** Wdrożenie operacji CRUD, walidacji i reguł biznesowych w projekcie, decyzja i wydzielenie stylów do osobnego pliku (`src/styles/index.ts`), konfiguracja środowiska, przeprowadzenie testów manualnych oraz praca z Git (gałęzie, commity, push).
 
 **Warunki formalne:** sprawozdanie w Markdown, czytelne odnośniki do działającego kodu i diagramów, zrzuty ekranu renderujące się w repozytorium, identyfikacja autora i projektu. Oceniana jest zarówno implementacja, jak i zdolność wyjaśnienia własnych decyzji. Brak dowodów wykonania może ograniczyć liczbę punktów.
