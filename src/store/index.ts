@@ -122,12 +122,12 @@ export const useGoalStore = create<GoalState>()(
           return { ok: false, error: "Nie znaleziono nadrzędnego celu." };
         }
 
-        if (kamien.termin > parentGoal.termin) {
-          return {
-            ok: false,
-            error: `Termin kamienia milowego (${kamien.termin}) nie może być późniejszy niż termin celu (${parentGoal.termin}).`,
-          };
-        }
+        // if (kamien.termin > parentGoal.termin) {
+        //   return {
+        //     ok: false,
+        //     error: `Termin kamienia milowego (${kamien.termin}) nie może być późniejszy niż termin celu (${parentGoal.termin}).`,
+        //   };
+        // }
 
         set((state) => ({
           kamienie: [...state.kamienie, kamien],
